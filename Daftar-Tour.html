@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Daftar Turnamen MLBB</title>
+<style>
+body {
+    background:#0f172a;
+    font-family:Arial;
+    color:white;
+    text-align:center;
+}
+.container {
+    max-width:400px;
+    margin:auto;
+    background:#020617;
+    padding:20px;
+    border-radius:12px;
+}
+input {
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+    border-radius:6px;
+    border:none;
+}
+button {
+    margin-top:15px;
+    padding:12px;
+    width:100%;
+    border:none;
+    border-radius:8px;
+    background:#22c55e;
+    font-weight:bold;
+    cursor:pointer;
+}
+.hero {
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    margin-bottom:15px;
+}
+.hero img {
+    width:70px;
+    border-radius:8px;
+}
+</style>
+</head>
+<body>
+
+<h2>Pendaftaran Turnamen MLBB</h2>
+
+<div class="container">
+
+<div class="hero">
+<img src="https://i.imgur.com/4AiXzf8.jpeg">
+<img src="https://i.imgur.com/Z6XKZQx.jpeg">
+<img src="https://i.imgur.com/rN6n5sR.jpeg">
+</div>
+
+<input id="team" placeholder="Nama Tim">
+<input id="captain" placeholder="Nama Captain">
+<input id="idml" placeholder="ID MLBB Captain">
+<input id="member" placeholder="Jumlah Member (5)">
+
+<button onclick="kirimWA()">DAFTAR SEKARANG</button>
+</div>
+
+<script>
+function kirimWA(){
+let team = document.getElementById("team").value;
+let captain = document.getElementById("captain").value;
+let idml = document.getElementById("idml").value;
+let member = document.getElementById("member").value;
+
+if(!team || !captain || !idml || !member){
+    alert("Lengkapi data dulu!");
+    return;
+}
+
+let text = `PENDAFTARAN TURNAMEN MLBB%0A
+Nama Tim: ${team}%0A
+Captain: ${captain}%0A
+ID MLBB: ${idml}%0A
+Jumlah Member: ${member}`;
+
+window.open(`https://wa.me/6287825167741?text=${text}`, "_blank");
+}
+</script>
+
+</body>
+</html>
